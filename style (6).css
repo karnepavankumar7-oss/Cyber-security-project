@@ -1,0 +1,37 @@
+:root{
+  --bg:#eef3f6; --card:#ffffff; --ink:#14232e; --muted:#566b78;
+  --line:#cdd9e0; --brand:#0b6e8a; --safe:#1f8a4c; --warn:#c77d0a; --bad:#c23030;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+.top{padding:2.5rem 1.25rem 1rem;max-width:960px;margin:0 auto}
+.top h1{margin:0 0 .4rem;font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.02em}
+.top p{margin:0;color:var(--muted);max-width:60ch}
+.layout{max-width:960px;margin:0 auto;padding:1rem 1.25rem 2rem;display:grid;gap:1.25rem;grid-template-columns:1fr 1fr}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1.4rem}
+h2{margin:0 0 1rem;font-size:1.15rem}
+h3{margin:1.2rem 0 .4rem;font-size:1rem}
+.field{margin-bottom:1rem}
+label{display:block;font-weight:600;margin-bottom:.3rem;font-size:.95rem}
+input[type=text],select{width:100%;padding:.6rem .7rem;border:1px solid var(--line);border-radius:6px;font:inherit;background:#fff;color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--brand)}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:8px;padding:.8rem 1rem;margin:0 0 1.2rem}
+legend{font-weight:600;padding:0 .4rem}
+.check{display:flex;gap:.6rem;align-items:flex-start;font-weight:400;margin:.45rem 0;cursor:pointer}
+.check input{margin-top:.3rem}
+.actions{display:flex;gap:.6rem}
+button{font:inherit;font-weight:600;padding:.65rem 1.2rem;border-radius:6px;border:1px solid var(--brand);background:var(--brand);color:#fff;cursor:pointer}
+button:hover{filter:brightness(1.1)}
+button.ghost{background:transparent;color:var(--brand)}
+.empty{color:var(--muted)}
+.meter{height:14px;background:#e3eaee;border-radius:7px;overflow:hidden}
+#meterFill{height:100%;width:0;background:var(--safe);transition:width .5s,background .3s}
+.verdict{font-size:1.5rem;font-weight:700;margin:.9rem 0 .1rem}
+.score{margin:0 0 .8rem;color:var(--muted)}
+.reasons,.advice{padding-left:1.1rem;margin:.3rem 0}
+.reasons li{margin:.35rem 0}
+.safe{color:var(--safe)} .warn{color:var(--warn)} .bad{color:var(--bad)}
+footer{max-width:960px;margin:0 auto;padding:0 1.25rem 2rem;color:var(--muted);font-size:.85rem}
+@media(max-width:760px){.layout{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){#meterFill{transition:none}}
